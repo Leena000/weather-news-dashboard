@@ -14,6 +14,7 @@ A full-stack project that demonstrates practical understanding of JSON, REST API
 - Input validation and structured error handling
 - Separation of concerns: routes, services, and the main server file each have a single responsibility
 - Security basics: API keys kept on the server, HTML escaping on the client, environment variables through dotenv
+![Dashboard Screenshot](./Capture.JPG)
 
 ## Architecture
 
