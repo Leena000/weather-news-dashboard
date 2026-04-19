@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather and News Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <h1 class="brand-title">Dashboard</h1>
+          <p class="brand-subtitle">Weather and headlines, one request away</p>
+        </div>
+      </div>
+      <div class="api-status" id="apiStatus">
+        <span class="status-dot"></span>
+        <span class="status-text">Checking server</span>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-box">
+        <label for="cityInput" class="search-label">Enter a city</label>
+        <div class="search-row">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Calgary, London, Tokyo..."
+            autocomplete="off"
+          >
+          <select id="countrySelect" aria-label="News country">
+            <option value="us">United States</option>
+            <option value="gb">United Kingdom</option>
+            <option value="ca" selected>Canada</option>
+            <option value="au">Australia</option>
+            <option value="in">India</option>
+          </select>
+          <button id="searchBtn" class="search-btn">Load Dashboard</button>
+        </div>
+        <p class="search-hint">The request goes to <code>/api/dashboard/:city</code> which calls two APIs in parallel.</p>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="weather-card" id="weatherCard">
+        <div class="card-header">
+          <h2>Weather</h2>
+          <span class="endpoint-tag">GET /api/weather/:city</span>
+        </div>
+        <div class="weather-body" id="weatherBody">
+          <div class="empty-state">Enter a city and press Load Dashboard.</div>
+        </div>
+      </section>
+
+      <section class="news-card" id="newsCard">
+        <div class="card-header">
+          <h2>Top Headlines</h2>
+          <span class="endpoint-tag">GET /api/news</span>
+        </div>
+        <div class="news-body" id="newsBody">
+          <div class="empty-state">News will appear here after you load a city.</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="request-log-section">
+      <div class="card-header">
+        <h2>Request Log</h2>
+        <span class="endpoint-tag">Live HTTP activity</span>
+      </div>
+      <div class="request-log" id="requestLog">
+        <p class="log-empty">API calls you make will appear here with method, URL, status, and duration.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Built with Node.js, Express, and vanilla JavaScript. Backend aggregates OpenWeatherMap and NewsAPI.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

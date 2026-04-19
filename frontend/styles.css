@@ -1,0 +1,428 @@
+:root {
+  --bg: #0f0e0c;
+  --surface: #1a1814;
+  --surface-2: #22201c;
+  --border: #2e2a24;
+  --text: #f4ede0;
+  --text-dim: #a39a88;
+  --text-muted: #6b6456;
+  --accent: #e8a54b;
+  --accent-dim: #b57d2d;
+  --success: #7fb069;
+  --danger: #d65a5a;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono', Menlo, monospace;
+  --radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(232, 165, 75, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(127, 176, 105, 0.05) 0%, transparent 40%);
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  background: var(--accent);
+  border-radius: 2px;
+  position: relative;
+  transform: rotate(45deg);
+}
+
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  background: var(--bg);
+  border-radius: 1px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 144;
+}
+
+.brand-subtitle {
+  color: var(--text-dim);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: pulse 2s infinite;
+}
+
+.status-dot.ok { background: var(--success); }
+.status-dot.error { background: var(--danger); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.search-section {
+  margin-bottom: 48px;
+}
+
+.search-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+
+.search-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: 1fr 200px auto;
+  gap: 12px;
+}
+
+#cityInput, #countrySelect {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 14px 18px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+
+#cityInput:focus, #countrySelect:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.search-btn {
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 14px 28px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-btn:hover {
+  background: var(--accent-dim);
+}
+
+.search-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-hint {
+  margin-top: 16px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.search-hint code {
+  font-family: var(--font-mono);
+  font-style: normal;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.weather-card, .news-card, .request-log-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-header h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+}
+
+.endpoint-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.weather-temp {
+  font-size: 72px;
+  font-weight: 800;
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--accent);
+  font-variation-settings: 'opsz' 144;
+}
+
+.weather-temp small {
+  font-size: 28px;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.weather-location {
+  font-size: 20px;
+  margin-top: 8px;
+  color: var(--text);
+}
+
+.weather-description {
+  font-style: italic;
+  color: var(--text-dim);
+  margin: 12px 0 24px;
+  text-transform: capitalize;
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.weather-detail {
+  text-align: center;
+}
+
+.weather-detail-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.weather-detail-value {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.news-image {
+  width: 80px;
+  height: 80px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.news-image-placeholder {
+  width: 80px;
+  height: 80px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.news-content h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+.news-content h3 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.news-content h3 a:hover {
+  color: var(--accent);
+}
+
+.news-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.request-log {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.log-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 24px 0;
+}
+
+.log-entry {
+  display: grid;
+  grid-template-columns: 60px 70px 1fr 80px 80px;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+
+.log-entry:last-child { border-bottom: none; }
+
+.log-method {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.log-status-ok { color: var(--success); }
+.log-status-error { color: var(--danger); }
+.log-url { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.log-time, .log-duration { color: var(--text-muted); text-align: right; }
+
+.error-state {
+  background: rgba(214, 90, 90, 0.08);
+  border: 1px solid rgba(214, 90, 90, 0.3);
+  color: var(--danger);
+  padding: 16px;
+  border-radius: var(--radius);
+  font-style: italic;
+}
+
+.loading {
+  color: var(--text-dim);
+  padding: 32px 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.footer {
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-style: italic;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .main-grid { grid-template-columns: 1fr; }
+  .search-row { grid-template-columns: 1fr; }
+  .page { padding: 24px 16px; }
+  .weather-temp { font-size: 56px; }
+}
